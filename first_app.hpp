@@ -10,15 +10,15 @@
 #include <memory>
 #include <vector>
 
-#include <btBulletDynamicsCommon.h>
-
+#include <bullet/btBulletDynamicsCommon.h>
+#include <bullet/LinearMath/btVector3.h>
 
 
 namespace lve {
 class FirstApp {
  public:
-  static constexpr int WIDTH = 800;
-  static constexpr int HEIGHT = 600;
+  static constexpr int WIDTH = 1280;
+  static constexpr int HEIGHT = 720;
 
   FirstApp();
   ~FirstApp();
@@ -29,10 +29,34 @@ class FirstApp {
   void run();
   // Bullet physics world
   btDefaultCollisionConfiguration* collisionConfig{nullptr};
-  btCollisionDispatcher* dispatcher{nullptr};
+
   btBroadphaseInterface* broadphase{nullptr};
-  btSequentialImpulseConstraintSolver* solver{nullptr};
-  btDiscreteDynamicsWorld* dynamicsWorld{nullptr};
+
+ btVector3 btv2;
+
+  btRigidBody* body;
+  btRigidBody* body2;
+  btRigidBody* body3;
+
+      ///collision configuration contains default setup for memory, collision setup. Advanced users can create their own configuration.
+      btDefaultCollisionConfiguration* collisionConfiguration;
+
+      ///use the default collision dispatcher. For parallel processing you can use a diffent dispatcher (see Extras/BulletMultiThreaded)
+      btCollisionDispatcher* dispatcher;
+  
+      ///btDbvtBroadphase is a good general purpose broadphase. You can also try out btAxis3Sweep.
+      btBroadphaseInterface* overlappingPairCache;
+  
+      ///the default constraint solver. For parallel processing you can use a different solver (see Extras/BulletMultiThreaded)
+      btSequentialImpulseConstraintSolver* solver;
+  
+      btDiscreteDynamicsWorld* dynamicsWorld ;
+  
+      ///-----initialization_end-----
+  
+      //keep track of the shapes, we release memory at exit.
+      //make sure to re-use collision shapes among rigid bodies whenever possible!
+      btAlignedObjectArray<btCollisionShape*> collisionShapes;
 
 
  private:
